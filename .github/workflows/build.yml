@@ -101,7 +101,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: plus3it/spel/.github/workflows/build.yml@485b81419f484135d21be6567b1e6f57caabd314
+    uses: plus3it/spel/.github/workflows/build.yml@ba0f7160bd13a76d584b32224be17baca2e91887
     with:
       SPEL_VERSION: ${{ needs.prepare.outputs.version }}
       SPEL_FORCE: ${{ fromJSON(needs.prepare.outputs.force) }}
