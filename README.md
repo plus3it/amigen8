@@ -1,6 +1,6 @@
 # Introduction
 
-This project contains the build-automation for creating LVM-enabled Enterprise Linux 8 AMIs for use in AWS envrionments. Testing and support will be given to RHEL 8 and CentOS8. Other EL8-derivatives should also work, but will not be specifically tested by the project-owners.
+This project contains the build-automation for creating LVM-enabled Enterprise Linux 8 AMIs for use in AWS environments. Testing and support will be given to RHEL 8 and CentOS8. Other EL8-derivatives should also work, but will not be specifically tested by the project-owners.
 
 ## Status
 
@@ -45,14 +45,14 @@ The installed operating system is derived from the "Core" RPM-group. In addition
 Further, the AMI has been enabled with three AWS utility-packages (and associated dependencies):
 
 - SSM Agent: The agent starts at EC2 launch and will result in the instance showing up in the account's SSM management-inventory
-- AWS CLI v1 available if `/usr/local/bin` is in the user's or processes's `PATH` env. This path is linked from binaries in `/opt/aws/cli/bin`
-- AWS CLI v2 available if `/usr/bin` is in the user's or processes's `PATH` env. This path is linked from binaries in `/opt/aws/cli/v2/bin`. 
+- AWS CLI v1 available if `/usr/local/bin` is in the user's or process's `PATH` env. This path is linked from binaries in `/opt/aws/cli/bin`
+- AWS CLI v2 available if `/usr/bin` is in the user's or process's `PATH` env. This path is linked from binaries in `/opt/aws/cli/v2/bin`. 
 
 Note<sup>1</sup>: If there is a preference for v1 or v2 of the AWS CLI, it will be necessary to order the user's or process's `PATH` env appropriately. Both have been verified to work as expected when a suitable instance-role is applied to the instance.
 
-Note<sup>2</sup>: This project has no yet been proven to create functional RHEL 8 AMIs. Relevant testing and updates will occur "soon".
+Note<sup>2</sup>: This project has not yet been proven to create functional RHEL 8 AMIs. Relevant testing and updates will occur "soon".
 
-Note<sup>3</sup>: This project's scripts will also be usable to produce "bare partitioned" (no LVM2 used) AMIs. This functionality is primarily for project-maintainers' internal use and will not be extensively tested. As wih RHEL 8 capabilities, relevant baseline-functionality testing and updates will occur "soon".
+Note<sup>3</sup>: This project's scripts will also be usable to produce "bare partitioned" (no LVM2 used) AMIs. This functionality is primarily for project-maintainers' internal use and will not be extensively tested. As with RHEL 8 capabilities, relevant baseline-functionality testing and updates will occur "soon".
 
 
 ## About the scripts
@@ -62,13 +62,13 @@ Each script accepts several flags to govern/customize operation. Similarly, each
 The scripts should be used in the following order:
 
 1. [DiskSetup.sh](docs/README_DiskSetup.md): Configures chroot-dev target-disk
-1. [MkChrootTree.sh](docs/README_MkChrootTree.md): Mount's chroot-dev target-disk 
+1. [MkChrootTree.sh](docs/README_MkChrootTree.md): Mounts chroot-dev target-disk 
 1. [OSpackages.sh](docs/README_OSpackages.md): Installs base OS RPMs into chroot-dev target-disk 
 1. [AWSutils.sh](docs/README_AWSutils.md): Installs AWS utilities and dependencies into chroot-dev target-disk 
 1. [PostBuild.sh](docs/README_PostBuild.md): Readies chroot-dev target-disk to be turned into an AMI
 1. [Umount.sh](docs/README_Umount.md): Unmounts (and optionally nulls) the chroot-dev target-disk
 
 
-After the `Umount.sh` script has executed, it will be safe to snapshot the build-targe EBS. Once the snapshot completes, an AMI can be safely registered.
+After the `Umount.sh` script has executed, it will be safe to snapshot the build-target EBS. Once the snapshot completes, an AMI can be safely registered.
 
 Each of the scripts has been tested via interactive use. Each *should* work when automated through a framework like HashiCorp's Packer.
